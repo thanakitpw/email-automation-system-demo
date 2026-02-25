@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>AI Email Automation — Best Solutions Corp</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap');
+*{font-family:'Noto Sans Thai',sans-serif;}
+.screen{display:none;}
+.screen.active{display:block;}
+.nav-btn{transition:all 0.15s;cursor:pointer;}
+.nav-btn.active{background:#1d4ed8;color:#fff;}
+.nav-btn:hover:not(.active){background:#1e3a8a;}
+.email-row{cursor:pointer;transition:background 0.1s;border-left:3px solid transparent;}
+.email-row:hover{background:#f8fafc;}
+.email-row.sel{background:#eff6ff;border-left-color:#2563eb;}
+</style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+<div class="flex h-screen overflow-hidden">
+<aside class="w-60 bg-slate-900 text-gray-300 flex flex-col flex-shrink-0">
+  <div class="px-5 py-4 border-b border-slate-700 flex items-center gap-3">
+    <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">AI</div>
+    <div><div class="text-white font-semibold text-sm">Email Automation</div><div class="text-slate-400 text-xs">Best Solutions Corp</div></div>
+  </div>
+  <nav class="flex-1 py-4 px-3 space-y-1">
+    <button onclick="nav('dashboard')" id="nb-dashboard" class="nav-btn active w-full text-left px-3 py-2.5 rounded-lg text-sm flex items-center gap-3 text-gray-200">
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1" stroke-width="2"/></svg>Dashboard
+    </button>
+    <button onclick="nav('inbox')" id="nb-inbox" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm flex items-center gap-3 text-gray-400">
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>Email Inbox
+      <span class="ml-auto bg-amber-500 text-white text-xs font-bold px-1.5 py-0.5 rounded-full">3</span>
+    </button>
+    <button onclick="nav('products')" id="nb-products" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm flex items-center gap-3 text-gray-400">
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10"/></svg>Product Catalog
+    </button>
+    <button onclick="nav('aisettings')" id="nb-aisettings" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm flex items-center gap-3 text-gray-400">
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke-width="2"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>AI Settings
+    </button>
+    <button onclick="nav('analytics')" id="nb-analytics" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm flex items-center gap-3 text-gray-400">
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>Analytics
+    </button>
+  </nav>
+  <div class="px-4 py-4 border-t border-slate-700 flex items-center gap-2">
+    <div class="w-7 h-7 bg-blue-500 rounded-full flex items-center justify-center text-white text-xs font-bold">A</div>
+    <div><div class="text-white text-xs font-medium">Admin</div><div class="text-slate-500 text-xs">admin@bestsol.co.th</div></div>
+  </div>
+</aside>
+<main class="flex-1 overflow-hidden relative">
+
+<!-- ══════════ SCREENS START ══════════ -->
+<!-- ══════════ DASHBOARD ══════════ -->
+<div id="screen-dashboard" class="screen active h-full overflow-auto">
+  <div class="bg-white border-b px-8 py-4 flex items-center justify-between sticky top-0 z-10">
+    <div><h1 class="text-xl font-bold text-gray-900">Dashboard</h1><p class="text-sm text-gray-500">ภาพรวมระบบ AI Email Automation</p></div>
+    <div class="text-sm text-gray-400">กุมภาพันธ์ 2026</div>
+  </div>
+  <div class="p-8 space-y-6">
+    <div class="grid grid-cols-4 gap-5">
+      <div class="bg-white rounded-xl border p-5 flex items-center gap-4">
+        <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+          <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </div>
+        <div><div class="text-2xl font-bold text-gray-900">247</div><div class="text-sm text-gray-500">อีเมลทั้งหมด (เดือนนี้)</div><div class="text-xs text-green-600 font-medium mt-0.5">+18% จากเดือนก่อน</div></div>
+      </div>
+      <div class="bg-white rounded-xl border p-5 flex items-center gap-4">
+        <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center">
+          <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div><div class="text-2xl font-bold text-gray-900">3</div><div class="text-sm text-gray-500">รอ Review</div><div class="text-xs text-amber-600 font-medium mt-0.5">ต้องการการตรวจสอบ</div></div>
+      </div>
+      <div class="bg-white rounded-xl border p-5 flex items-center gap-4">
+        <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+          <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div><div class="text-2xl font-bold text-gray-900">92%</div><div class="text-sm text-gray-500">AI Success Rate</div><div class="text-xs text-green-600 font-medium mt-0.5">Confidence ≥ 0.70</div></div>
+      </div>
+      <div class="bg-white rounded-xl border p-5 flex items-center gap-4">
+        <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+          <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <div><div class="text-2xl font-bold text-gray-900">4.2 min</div><div class="text-sm text-gray-500">Avg Response Time</div><div class="text-xs text-purple-600 font-medium mt-0.5">ลดลง 78% vs manual</div></div>
+      </div>
+    </div>
+    <div class="grid grid-cols-3 gap-6">
+      <div class="col-span-2 bg-white rounded-xl border p-6">
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="font-semibold text-gray-900">Email Volume — 30 วันล่าสุด</h2>
+          <span class="text-xs bg-blue-50 text-blue-600 px-2 py-1 rounded-md font-medium">รายวัน</span>
+        </div>
+        <div class="flex items-end gap-1.5 h-32">
+          <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-blue-200 rounded-t" style="height:40%"></div><div class="text-xs text-gray-400">1/2</div></div>
+          <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-blue-300 rounded-t" style="height:65%"></div><div class="text-xs text-gray-400">2/2</div></div>
+          <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-blue-200 rounded-t" style="height:30%"></div><div class="text-xs text-gray-400">3/2</div></div>
+          <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-blue-200 rounded-t" style="height:20%"></div><div class="text-xs text-gray-400">4/2</div></div>
+          <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-blue-400 rounded-t" style="height:80%"></div><div class="text-xs text-gray-400">5/2</div></div>
+          <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-blue-500 rounded-t" style="height:100%"></div><div class="text-xs text-gray-400">6/2</div></div>
+          <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-blue-300 rounded-t" style="height:72%"></div><div class="text-xs text-gray-400">7/2</div></div>
+          <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-blue-300 rounded-t" style="height:60%"></div><div class="text-xs text-gray-400">8/2</div></div>
+          <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-blue-400 rounded-t" style="height:85%"></div><div class="text-xs text-gray-400">9/2</div></div>
+          <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-blue-300 rounded-t" style="height:55%"></div><div class="text-xs text-gray-400">10/2</div></div>
+          <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-blue-200 rounded-t" style="height:35%"></div><div class="text-xs text-gray-400">11/2</div></div>
+          <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-blue-200 rounded-t" style="height:25%"></div><div class="text-xs text-gray-400">12/2</div></div>
+          <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-blue-400 rounded-t" style="height:90%"></div><div class="text-xs text-gray-400">13/2</div></div>
+          <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-blue-600 rounded-t" style="height:95%"></div><div class="text-xs text-gray-400">14/2</div></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl border p-6">
+        <h2 class="font-semibold text-gray-900 mb-4">สินค้าที่ถูกถามบ่อย</h2>
+        <div class="space-y-3">
+          <div><div class="flex justify-between text-sm mb-1"><span class="font-medium text-gray-700">ปั๊มน้ำอุตสาหกรรม</span><span class="text-gray-500">48</span></div><div class="h-2 bg-gray-100 rounded-full"><div class="h-2 bg-blue-500 rounded-full" style="width:95%"></div></div></div>
+          <div><div class="flex justify-between text-sm mb-1"><span class="font-medium text-gray-700">มอเตอร์ไฟฟ้า 3 เฟส</span><span class="text-gray-500">37</span></div><div class="h-2 bg-gray-100 rounded-full"><div class="h-2 bg-blue-400 rounded-full" style="width:75%"></div></div></div>
+          <div><div class="flex justify-between text-sm mb-1"><span class="font-medium text-gray-700">คอมเพรสเซอร์ลม</span><span class="text-gray-500">29</span></div><div class="h-2 bg-gray-100 rounded-full"><div class="h-2 bg-blue-300 rounded-full" style="width:58%"></div></div></div>
+          <div><div class="flex justify-between text-sm mb-1"><span class="font-medium text-gray-700">เกียร์ทด</span><span class="text-gray-500">22</span></div><div class="h-2 bg-gray-100 rounded-full"><div class="h-2 bg-blue-200 rounded-full" style="width:44%"></div></div></div>
+          <div><div class="flex justify-between text-sm mb-1"><span class="font-medium text-gray-700">Inverter Drive</span><span class="text-gray-500">18</span></div><div class="h-2 bg-gray-100 rounded-full"><div class="h-2 bg-blue-200 rounded-full" style="width:36%"></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white rounded-xl border p-6">
+      <h2 class="font-semibold text-gray-900 mb-4">Recent Activity</h2>
+      <div class="space-y-3">
+        <div class="flex items-center gap-4 py-2 border-b"><div class="w-2 h-2 bg-green-400 rounded-full shrink-0"></div><div class="text-sm text-gray-700 flex-1">อีเมลจาก <strong>คุณสมชาย (PTT Chemicals)</strong> — AI Draft confidence 0.91 ✓ Approved แล้ว</div><div class="text-xs text-gray-400">09:12</div></div>
+        <div class="flex items-center gap-4 py-2 border-b"><div class="w-2 h-2 bg-amber-400 rounded-full shrink-0"></div><div class="text-sm text-gray-700 flex-1">อีเมลจาก <strong>David Chen (SCG Trading)</strong> — confidence 0.62 ⚠ รอ review</div><div class="text-xs text-gray-400">08:47</div></div>
+        <div class="flex items-center gap-4 py-2 border-b"><div class="w-2 h-2 bg-blue-400 rounded-full shrink-0"></div><div class="text-sm text-gray-700 flex-1">เพิ่มสินค้าใหม่ <strong>ปั๊มหอยโข่ง HX-500</strong> — embed สำเร็จ พร้อมใช้งาน</div><div class="text-xs text-gray-400">08:30</div></div>
+        <div class="flex items-center gap-4 py-2"><div class="w-2 h-2 bg-green-400 rounded-full shrink-0"></div><div class="text-sm text-gray-700 flex-1">อีเมลจาก <strong>คุณวิภา (Thai Polymer)</strong> — confidence 0.87 ✓ Sent</div><div class="text-xs text-gray-400">07:55</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ EMAIL INBOX ══════════ -->
+<div id="screen-inbox" class="screen h-full" style="display:none;flex-direction:row;">
+  <!-- Email List Panel -->
+  <div class="w-80 bg-white border-r flex flex-col flex-shrink-0 h-full">
+    <div class="px-4 py-4 border-b">
+      <h1 class="text-base font-bold text-gray-900">Email Inbox</h1>
+      <div class="mt-2 relative"><input type="text" placeholder="ค้นหาอีเมล..." class="w-full pl-8 pr-3 py-1.5 text-sm border rounded-lg bg-gray-50 focus:outline-none"/><svg class="absolute left-2.5 top-2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></div>
+      <div class="mt-2 flex gap-1">
+        <button class="px-2 py-1 text-xs bg-blue-600 text-white rounded-md font-medium">ทั้งหมด</button>
+        <button class="px-2 py-1 text-xs text-gray-500 hover:bg-gray-100 rounded-md">รอ Review</button>
+        <button class="px-2 py-1 text-xs text-gray-500 hover:bg-gray-100 rounded-md">Sent</button>
+      </div>
+    </div>
+    <div class="flex-1 overflow-auto divide-y divide-gray-100">
+      <div class="email-row sel p-4" onclick="selectEmail(0)">
+        <div class="flex justify-between mb-1"><div class="font-medium text-sm text-gray-900">David Chen</div><div class="text-xs text-gray-400">08:47</div></div>
+        <div class="text-xs text-gray-600 mb-1.5 truncate">Re: ขอใบเสนอราคา Centrifugal Pump</div>
+        <div class="flex gap-1.5"><span class="text-xs px-1.5 py-0.5 rounded font-medium bg-amber-100 text-amber-700">รอ Review</span><span class="text-xs px-1.5 py-0.5 rounded bg-amber-50 text-amber-600">🟡 0.62</span></div>
+      </div>
+      <div class="email-row p-4" onclick="selectEmail(1)">
+        <div class="flex justify-between mb-1"><div class="font-medium text-sm text-gray-900">คุณวรรณา วงษ์สุวรรณ</div><div class="text-xs text-gray-400">07:20</div></div>
+        <div class="text-xs text-gray-600 mb-1.5 truncate">สอบถามเกี่ยวกับมอเตอร์ไฟฟ้า 3 เฟส</div>
+        <div class="flex gap-1.5"><span class="text-xs px-1.5 py-0.5 rounded font-medium bg-amber-100 text-amber-700">รอ Review</span><span class="text-xs px-1.5 py-0.5 rounded bg-amber-50 text-amber-600">🟡 0.68</span></div>
+      </div>
+      <div class="email-row p-4" onclick="selectEmail(2)">
+        <div class="flex justify-between mb-1"><div class="font-medium text-sm text-gray-900">Mr. James Wilson</div><div class="text-xs text-gray-400">เมื่อวาน</div></div>
+        <div class="text-xs text-gray-600 mb-1.5 truncate">Inquiry about Air Compressor pricing</div>
+        <div class="flex gap-1.5"><span class="text-xs px-1.5 py-0.5 rounded font-medium bg-amber-100 text-amber-700">รอ Review</span><span class="text-xs px-1.5 py-0.5 rounded bg-red-50 text-red-600">🔴 0.54</span></div>
+      </div>
+      <div class="email-row p-4" onclick="selectEmail(3)">
+        <div class="flex justify-between mb-1"><div class="font-medium text-sm text-gray-400">คุณสมชาย เจริญสุข</div><div class="text-xs text-gray-400">09:12</div></div>
+        <div class="text-xs text-gray-500 mb-1.5 truncate">ปั๊มน้ำอุตสาหกรรม HX-500 Series</div>
+        <div class="flex gap-1.5"><span class="text-xs px-1.5 py-0.5 rounded font-medium bg-blue-100 text-blue-700">Sent</span><span class="text-xs px-1.5 py-0.5 rounded bg-green-50 text-green-600">🟢 0.91</span></div>
+      </div>
+      <div class="email-row p-4" onclick="selectEmail(4)">
+        <div class="flex justify-between mb-1"><div class="font-medium text-sm text-gray-400">คุณวิภา ทองดี</div><div class="text-xs text-gray-400">07:55</div></div>
+        <div class="text-xs text-gray-500 mb-1.5 truncate">สอบถามราคา Gear Reducer</div>
+        <div class="flex gap-1.5"><span class="text-xs px-1.5 py-0.5 rounded font-medium bg-blue-100 text-blue-700">Sent</span><span class="text-xs px-1.5 py-0.5 rounded bg-green-50 text-green-600">🟢 0.87</span></div>
+      </div>
+    </div>
+  </div>
+  <!-- Email Detail + AI Draft Panel -->
+  <div class="flex-1 overflow-auto bg-gray-50">
+    <div class="bg-white border-b px-6 py-4 flex items-center justify-between sticky top-0 z-10">
+      <div>
+        <h2 class="font-semibold text-gray-900">Re: ขอใบเสนอราคา Centrifugal Pump</h2>
+        <div class="text-sm text-gray-500 mt-0.5">จาก: David Chen &lt;david.chen@scgtrading.com&gt; · 26 ก.พ. 2026 · 08:47</div>
+      </div>
+      <div class="flex gap-2">
+        <button class="px-3 py-1.5 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 text-gray-600">ปฏิเสธ</button>
+        <button onclick="showToast()" class="px-4 py-1.5 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+          Approve &amp; Send
+        </button>
+      </div>
+    </div>
+    <div class="p-6 grid grid-cols-2 gap-5">
+      <!-- Original Email -->
+      <div class="space-y-4">
+        <div class="bg-white rounded-xl border p-5">
+          <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">อีเมลต้นฉบับ</h3>
+          <p class="text-sm text-gray-700 leading-relaxed">Dear Team,<br/><br/>I am interested in purchasing centrifugal pumps for our new production line. Could you please provide:<br/><br/>1. Pricing for <strong>5 units</strong> of medium-duty centrifugal pump<br/>2. Flow rate capacity (we need at least <strong>200 L/min</strong>)<br/>3. Available motor power options<br/>4. Delivery lead time<br/><br/>We are looking to make a decision by end of this month.<br/><br/>Best regards,<br/>David Chen<br/>Procurement Manager, SCG Trading</p>
+        </div>
+        <!-- Matched Products -->
+        <div class="bg-white rounded-xl border p-5">
+          <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">สินค้าที่ RAG จับคู่ได้</h3>
+          <div class="space-y-2">
+            <div class="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-100">
+              <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white text-xs font-bold shrink-0">1</div>
+              <div><div class="text-sm font-medium text-gray-900">ปั๊มหอยโข่ง HX-500 Series</div><div class="text-xs text-gray-500">SKU: PMP-HX500 · Flow: 150–500 L/min · 5.5–22 kW</div></div>
+              <div class="ml-auto text-xs font-semibold text-blue-600">97%</div>
+            </div>
+            <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border">
+              <div class="w-8 h-8 bg-gray-400 rounded-lg flex items-center justify-center text-white text-xs font-bold shrink-0">2</div>
+              <div><div class="text-sm font-medium text-gray-900">ปั๊มน้ำ Industrial IW-300</div><div class="text-xs text-gray-500">SKU: PMP-IW300 · Flow: 100–350 L/min · 3.7–15 kW</div></div>
+              <div class="ml-auto text-xs font-semibold text-gray-500">81%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- AI Draft -->
+      <div class="bg-white rounded-xl border p-5 flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wide">AI Draft Reply</h3>
+          <div class="flex items-center gap-2">
+            <span class="text-xs px-2 py-0.5 rounded-full font-semibold bg-amber-100 text-amber-700">🟡 Confidence: 0.62</span>
+          </div>
+        </div>
+        <div class="text-xs text-amber-600 bg-amber-50 rounded-lg px-3 py-2 mb-3 flex items-center gap-2">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          Confidence ต่ำกว่า threshold (0.70) — กรุณาตรวจสอบก่อน approve
+        </div>
+        <textarea class="flex-1 text-sm text-gray-700 leading-relaxed border rounded-lg p-3 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500" style="min-height:260px">เรียน คุณ David Chen,
+
+ขอบคุณสำหรับการติดต่อสอบถามข้อมูลปั๊มน้ำสำหรับสายการผลิตใหม่ของท่าน
+
+ทางบริษัทขอแนะนำ ปั๊มหอยโข่ง HX-500 Series ซึ่งตรงกับความต้องการของท่าน ดังนี้:
+
+• อัตราการไหล: 150–500 ลิตร/นาที (รองรับความต้องการ 200 L/min ของท่านได้)
+• กำลังมอเตอร์: 5.5, 7.5, 11, 15, 22 kW (มีให้เลือกหลายขนาด)
+• ราคา (5 units): ติดต่อทีมขายเพื่อรับราคาพิเศษ bulk order
+
+ระยะเวลาจัดส่ง: ประมาณ 2–3 สัปดาห์ หลังยืนยันคำสั่งซื้อ
+
+ทางทีมงานจะติดต่อกลับเพื่อนำเสนอราคาอย่างละเอียดภายใน 24 ชั่วโมง
+
+ขอแสดงความนับถือ,
+ทีมขาย</textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PRODUCT CATALOG ══════════ -->
+<div id="screen-products" class="screen h-full overflow-auto">
+  <div class="bg-white border-b px-8 py-4 flex items-center justify-between sticky top-0 z-10">
+    <div><h1 class="text-xl font-bold text-gray-900">Product Catalog</h1><p class="text-sm text-gray-500">จัดการข้อมูลสินค้าสำหรับ RAG Engine</p></div>
+    <button class="px-4 py-2 bg-blue-600 text-white text-sm rounded-lg font-medium flex items-center gap-2">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>เพิ่มสินค้าใหม่
+    </button>
+  </div>
+  <div class="p-8">
+    <div class="bg-white rounded-xl border overflow-hidden">
+      <div class="px-5 py-4 border-b flex items-center gap-3">
+        <div class="relative flex-1 max-w-sm"><input type="text" placeholder="ค้นหาชื่อสินค้า / SKU..." class="w-full pl-9 pr-3 py-2 text-sm border rounded-lg bg-gray-50 focus:outline-none"/><svg class="absolute left-3 top-2.5 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></div>
+        <select class="text-sm border rounded-lg px-3 py-2 bg-gray-50 text-gray-600"><option>หมวดหมู่ทั้งหมด</option></select>
+        <span class="ml-auto text-xs bg-blue-50 text-blue-600 px-2 py-1 rounded font-medium">8 สินค้า</span>
+        <button class="px-3 py-1.5 border rounded-lg text-xs text-gray-600 flex items-center gap-1.5 hover:bg-gray-50">Import CSV</button>
+      </div>
+      <table class="w-full text-sm">
+        <thead class="bg-gray-50 text-xs text-gray-500 uppercase tracking-wide">
+          <tr>
+            <th class="px-5 py-3 text-left">ชื่อสินค้า / SKU</th>
+            <th class="px-5 py-3 text-left">หมวดหมู่</th>
+            <th class="px-5 py-3 text-left">Specs หลัก</th>
+            <th class="px-5 py-3 text-left">ราคา</th>
+            <th class="px-5 py-3 text-left">Embed</th>
+            <th class="px-5 py-3 text-left">สถานะ</th>
+            <th class="px-5 py-3"></th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+          <tr class="hover:bg-gray-50"><td class="px-5 py-4"><div class="font-medium text-gray-900">ปั๊มหอยโข่ง HX-500 Series</div><div class="text-xs text-gray-400">SKU: PMP-HX500</div></td><td class="px-5 py-4 text-gray-600">ปั๊มน้ำ</td><td class="px-5 py-4 text-xs text-gray-600">Flow: 150–500 L/min<br/>Power: 5.5–22 kW</td><td class="px-5 py-4 font-medium">฿45,000–฿180,000</td><td class="px-5 py-4"><span class="text-xs text-green-600 bg-green-50 px-2 py-0.5 rounded-full font-medium">✓ Embedded</span></td><td class="px-5 py-4"><span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-medium">Active</span></td><td class="px-5 py-4 text-xs"><button class="text-blue-600 mr-2">แก้ไข</button><button class="text-red-400">ลบ</button></td></tr>
+          <tr class="hover:bg-gray-50"><td class="px-5 py-4"><div class="font-medium text-gray-900">มอเตอร์ไฟฟ้า 3 เฟส MTR-3P</div><div class="text-xs text-gray-400">SKU: MTR-3P-75</div></td><td class="px-5 py-4 text-gray-600">มอเตอร์</td><td class="px-5 py-4 text-xs text-gray-600">7.5 kW · IE3 · IP55<br/>380V 50Hz</td><td class="px-5 py-4 font-medium">฿28,500</td><td class="px-5 py-4"><span class="text-xs text-green-600 bg-green-50 px-2 py-0.5 rounded-full font-medium">✓ Embedded</span></td><td class="px-5 py-4"><span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-medium">Active</span></td><td class="px-5 py-4 text-xs"><button class="text-blue-600 mr-2">แก้ไข</button><button class="text-red-400">ลบ</button></td></tr>
+          <tr class="hover:bg-gray-50"><td class="px-5 py-4"><div class="font-medium text-gray-900">คอมเพรสเซอร์ลม AC-750</div><div class="text-xs text-gray-400">SKU: CMP-AC750</div></td><td class="px-5 py-4 text-gray-600">คอมเพรสเซอร์</td><td class="px-5 py-4 text-xs text-gray-600">7.5 kW · 750 L/min<br/>Max 10 bar · 270L tank</td><td class="px-5 py-4 font-medium">฿95,000</td><td class="px-5 py-4"><span class="text-xs text-green-600 bg-green-50 px-2 py-0.5 rounded-full font-medium">✓ Embedded</span></td><td class="px-5 py-4"><span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-medium">Active</span></td><td class="px-5 py-4 text-xs"><button class="text-blue-600 mr-2">แก้ไข</button><button class="text-red-400">ลบ</button></td></tr>
+          <tr class="hover:bg-gray-50"><td class="px-5 py-4"><div class="font-medium text-gray-900">เกียร์ทด Helical GRD-50</div><div class="text-xs text-gray-400">SKU: GRD-HLC50</div></td><td class="px-5 py-4 text-gray-600">เกียร์</td><td class="px-5 py-4 text-xs text-gray-600">Ratio 5:1–50:1<br/>Torque 500 Nm</td><td class="px-5 py-4 font-medium">฿12,000–฿35,000</td><td class="px-5 py-4"><span class="text-xs text-green-600 bg-green-50 px-2 py-0.5 rounded-full font-medium">✓ Embedded</span></td><td class="px-5 py-4"><span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-medium">Active</span></td><td class="px-5 py-4 text-xs"><button class="text-blue-600 mr-2">แก้ไข</button><button class="text-red-400">ลบ</button></td></tr>
+          <tr class="hover:bg-gray-50"><td class="px-5 py-4"><div class="font-medium text-gray-900">Inverter Drive VFD-220</div><div class="text-xs text-gray-400">SKU: INV-VFD220</div></td><td class="px-5 py-4 text-gray-600">Inverter</td><td class="px-5 py-4 text-xs text-gray-600">22 kW · 380V 3-Phase<br/>Modbus RTU · IP20</td><td class="px-5 py-4 font-medium">฿52,000</td><td class="px-5 py-4"><span class="text-xs text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full font-medium">⏳ Pending</span></td><td class="px-5 py-4"><span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-medium">Active</span></td><td class="px-5 py-4 text-xs"><button class="text-blue-600 mr-2">แก้ไข</button><button class="text-red-400">ลบ</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ AI SETTINGS ══════════ -->
+<div id="screen-aisettings" class="screen h-full overflow-auto">
+  <div class="bg-white border-b px-8 py-4 sticky top-0 z-10">
+    <h1 class="text-xl font-bold text-gray-900">AI Settings</h1>
+    <p class="text-sm text-gray-500">ตั้งค่า System Prompt และ Confidence Threshold</p>
+  </div>
+  <div class="p-8 max-w-4xl space-y-6">
+    <div class="bg-white rounded-xl border p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div><h2 class="font-semibold text-gray-900">System Prompt</h2><p class="text-sm text-gray-500 mt-0.5">คำสั่งพื้นฐานที่ส่งให้ AI ทุก request</p></div>
+        <button onclick="showToast2()" class="px-4 py-2 bg-blue-600 text-white text-sm rounded-lg font-medium hover:bg-blue-700">บันทึก</button>
+      </div>
+      <textarea class="w-full h-52 text-sm text-gray-700 border rounded-lg p-4 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono leading-relaxed">คุณคือผู้ช่วยตอบอีเมลของบริษัท ไทยอินดัสเทรียล มาชีนเนอรี่ จำกัด
+ผู้จำหน่ายเครื่องจักรและอุปกรณ์อุตสาหกรรมชั้นนำ
+
+กฎการตอบ:
+1. ตอบได้เฉพาะข้อมูลที่อยู่ใน PRODUCT CONTEXT เท่านั้น
+2. ถ้าไม่มีข้อมูลสินค้าที่ตรงกัน ให้ตอบว่า "ขอให้ทีมงานติดต่อกลับภายใน 24 ชั่วโมง"
+3. ตอบภาษาเดียวกับลูกค้า (ไทย หรือ อังกฤษ)
+4. ห้ามแต่งราคา spec หรือข้อมูลที่ไม่มีในระบบ
+5. สุภาพ เป็นทางการ กระชับ ไม่เกิน 200 คำ
+6. ลงท้ายด้วย "ทีมขาย ไทยอินดัสเทรียล มาชีนเนอรี่"</textarea>
+      <div class="mt-2 text-xs text-gray-400">Last updated: 25 ก.พ. 2026 14:30</div>
+    </div>
+    <div class="bg-white rounded-xl border p-6">
+      <h2 class="font-semibold text-gray-900 mb-1">Confidence Threshold</h2>
+      <p class="text-sm text-gray-500 mb-5">ถ้า AI Score ต่ำกว่าค่านี้ จะแจ้งเตือน Line Notify รอ Admin review</p>
+      <div class="flex items-center gap-5 mb-3">
+        <input type="range" min="50" max="90" value="70" class="flex-1 accent-blue-600" oninput="document.getElementById('tv').textContent=(this.value/100).toFixed(2)"/>
+        <span id="tv" class="text-2xl font-bold text-blue-600 w-16 text-center">0.70</span>
+      </div>
+      <div class="flex text-xs text-gray-400 justify-between mb-4">
+        <span>0.50 (ยืดหยุ่น)</span><span class="text-blue-500 font-medium">แนะนำ: 0.70</span><span>0.90 (เข้มงวด)</span>
+      </div>
+      <div class="grid grid-cols-3 gap-3 text-xs text-center">
+        <div class="bg-green-50 border border-green-200 rounded-lg p-3"><div class="font-semibold text-green-700">🟢 ≥ 0.70</div><div class="text-gray-500 mt-1">AI Draft พร้อม Approve</div></div>
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-3"><div class="font-semibold text-amber-700">🟡 0.50–0.69</div><div class="text-gray-500 mt-1">Line Notify + รอ Review</div></div>
+        <div class="bg-red-50 border border-red-200 rounded-lg p-3"><div class="font-semibold text-red-700">🔴 &lt; 0.50</div><div class="text-gray-500 mt-1">ต้องการ Manual Reply</div></div>
+      </div>
+    </div>
+    <div class="bg-white rounded-xl border p-6">
+      <h2 class="font-semibold text-gray-900 mb-4">AI Model Settings</h2>
+      <div class="grid grid-cols-2 gap-5">
+        <div><label class="block text-sm font-medium text-gray-700 mb-1.5">Model</label><select class="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none"><option selected>claude-3-5-sonnet (via OpenRouter)</option><option>claude-3-haiku</option><option>gpt-4o</option></select></div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1.5">Temperature</label><select class="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none"><option>0.1 (เป็นทางการมาก)</option><option selected>0.3 (แนะนำ)</option><option>0.5</option></select></div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1.5">RAG Top-K Results</label><select class="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none"><option>3 สินค้า</option><option selected>5 สินค้า (แนะนำ)</option><option>10 สินค้า</option></select></div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1.5">Poll Interval</label><select class="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none"><option>1 นาที</option><option selected>5 นาที (แนะนำ)</option><option>15 นาที</option></select></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ANALYTICS ══════════ -->
+<div id="screen-analytics" class="screen h-full overflow-auto">
+  <div class="bg-white border-b px-8 py-4 sticky top-0 z-10">
+    <h1 class="text-xl font-bold text-gray-900">Analytics</h1>
+    <p class="text-sm text-gray-500">สถิติและ insights การทำงานของระบบ</p>
+  </div>
+  <div class="p-8 space-y-6">
+    <div class="grid grid-cols-3 gap-5">
+      <div class="bg-white rounded-xl border p-5 text-center"><div class="text-3xl font-bold text-blue-600">247</div><div class="text-sm text-gray-500 mt-1">อีเมลเดือนนี้</div></div>
+      <div class="bg-white rounded-xl border p-5 text-center"><div class="text-3xl font-bold text-green-600">92%</div><div class="text-sm text-gray-500 mt-1">Auto-handled โดย AI</div></div>
+      <div class="bg-white rounded-xl border p-5 text-center"><div class="text-3xl font-bold text-purple-600">0.81</div><div class="text-sm text-gray-500 mt-1">Average Confidence</div></div>
+    </div>
+    <div class="grid grid-cols-2 gap-6">
+      <div class="bg-white rounded-xl border p-6">
+        <h2 class="font-semibold text-gray-900 mb-1">Status Distribution</h2>
+        <p class="text-xs text-gray-400 mb-5">สัดส่วนสถานะอีเมลทั้งหมด</p>
+        <div class="space-y-3">
+          <div><div class="flex justify-between text-sm mb-1"><span class="font-medium text-gray-700">Sent (Auto AI)</span><span class="text-gray-500">189 · 77%</span></div><div class="h-3 bg-gray-100 rounded-full"><div class="h-3 bg-blue-500 rounded-full" style="width:77%"></div></div></div>
+          <div><div class="flex justify-between text-sm mb-1"><span class="font-medium text-gray-700">Sent (Manual)</span><span class="text-gray-500">38 · 15%</span></div><div class="h-3 bg-gray-100 rounded-full"><div class="h-3 bg-green-400 rounded-full" style="width:15%"></div></div></div>
+          <div><div class="flex justify-between text-sm mb-1"><span class="font-medium text-gray-700">Pending Review</span><span class="text-gray-500">3 · 1%</span></div><div class="h-3 bg-gray-100 rounded-full"><div class="h-3 bg-amber-400 rounded-full" style="width:1%"></div></div></div>
+          <div><div class="flex justify-between text-sm mb-1"><span class="font-medium text-gray-700">Rejected</span><span class="text-gray-500">17 · 7%</span></div><div class="h-3 bg-gray-100 rounded-full"><div class="h-3 bg-red-400 rounded-full" style="width:7%"></div></div></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl border p-6">
+        <h2 class="font-semibold text-gray-900 mb-1">Confidence Distribution</h2>
+        <p class="text-xs text-gray-400 mb-5">การกระจาย confidence score</p>
+        <div class="flex items-end gap-3 h-28">
+          <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-red-300 rounded-t" style="height:15%"></div><div class="text-xs text-gray-400">&lt;0.5</div><div class="text-xs font-medium text-gray-500">8%</div></div>
+          <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-amber-300 rounded-t" style="height:25%"></div><div class="text-xs text-gray-400">0.5–0.6</div><div class="text-xs font-medium text-gray-500">12%</div></div>
+          <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-amber-400 rounded-t" style="height:35%"></div><div class="text-xs text-gray-400">0.6–0.7</div><div class="text-xs font-medium text-gray-500">18%</div></div>
+          <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-green-400 rounded-t" style="height:70%"></div><div class="text-xs text-gray-400">0.7–0.8</div><div class="text-xs font-medium text-gray-500">32%</div></div>
+          <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-green-500 rounded-t" style="height:100%"></div><div class="text-xs text-gray-400">0.8–0.9</div><div class="text-xs font-medium text-gray-500">22%</div></div>
+          <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-green-600 rounded-t" style="height:50%"></div><div class="text-xs text-gray-400">&gt;0.9</div><div class="text-xs font-medium text-gray-500">8%</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white rounded-xl border p-6">
+      <h2 class="font-semibold text-gray-900 mb-4">Cost Summary (เดือนนี้)</h2>
+      <div class="grid grid-cols-4 gap-4 text-center">
+        <div class="bg-blue-50 rounded-lg p-4"><div class="text-xl font-bold text-blue-700">494,000</div><div class="text-xs text-gray-500 mt-1">Tokens ใช้ไป</div></div>
+        <div class="bg-green-50 rounded-lg p-4"><div class="text-xl font-bold text-green-700">$2.22</div><div class="text-xs text-gray-500 mt-1">ค่า API (USD)</div></div>
+        <div class="bg-purple-50 rounded-lg p-4"><div class="text-xl font-bold text-purple-700">฿80</div><div class="text-xs text-gray-500 mt-1">ค่า API (THB)</div></div>
+        <div class="bg-amber-50 rounded-lg p-4"><div class="text-xl font-bold text-amber-700">฿0.32</div><div class="text-xs text-gray-500 mt-1">ต่ออีเมล (เฉลี่ย)</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TOAST ══════════ -->
+<div id="toast" class="fixed bottom-6 right-6 bg-gray-900 text-white px-5 py-3 rounded-xl shadow-xl text-sm font-medium flex items-center gap-3 opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+  <svg class="w-5 h-5 text-green-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+  <span id="toast-msg">ส่งอีเมลสำเร็จ!</span>
+</div>
+
+</main>
+</div>
+
+<script>
+function nav(id) {
+  ['dashboard','inbox','products','aisettings','analytics'].forEach(s => {
+    const sc = document.getElementById('screen-' + s);
+    const nb = document.getElementById('nb-' + s);
+    if (s === id) {
+      sc.style.display = (s === 'inbox') ? 'flex' : 'block';
+      sc.classList.add('active');
+      nb.classList.add('active');
+      nb.classList.remove('text-gray-400');
+      nb.classList.add('text-gray-200');
+    } else {
+      sc.style.display = 'none';
+      sc.classList.remove('active');
+      nb.classList.remove('active');
+      nb.classList.remove('text-gray-200');
+      nb.classList.add('text-gray-400');
+    }
+  });
+}
+
+function selectEmail(idx) {
+  document.querySelectorAll('.email-row').forEach((r,i) => {
+    r.classList.toggle('sel', i === idx);
+  });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg || 'ส่งอีเมลสำเร็จ! David Chen';
+  t.style.opacity = '1';
+  setTimeout(() => { t.style.opacity = '0'; }, 2800);
+}
+function showToast2() { showToast('บันทึก System Prompt สำเร็จ!'); }
+</script>
+</body>
+</html>
